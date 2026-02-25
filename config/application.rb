@@ -35,5 +35,7 @@ module AuctionHouse
     config.middleware.use ActionDispatch::Session::CookieStore, key: "_interslice_session"
 
     config.active_job.queue_adapter = :sidekiq
+
+    config.jwt_secret = "some-secure-secret"
   end
 end
