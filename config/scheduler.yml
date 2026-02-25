@@ -1,0 +1,5 @@
+minute_check_auction_jub:
+  cron: '* * * * *'
+  class: 'AuctionStatusWorker'
+  args: []
+  queue: auction_status

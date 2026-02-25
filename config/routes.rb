@@ -1,3 +1,5 @@
+require "sidekiq/web"
+
 Rails.application.routes.draw do
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
@@ -13,4 +15,12 @@ Rails.application.routes.draw do
       resources :auctions
     end
   end
+
+  # Add Basic Auth protection (example)
+  Sidekiq::Web.use Rack::Auth::Basic do |username, password|
+    # Replace with your actual credentials or a more robust auth solution
+    username == "sidekiq_user" && password == "your_password"
+  end
+
+  mount Sidekiq::Web => "/sidekiq"
 end
