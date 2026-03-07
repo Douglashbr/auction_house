@@ -33,7 +33,7 @@ gem "thruster", require: false
 gem "image_processing", "~> 1.2"
 
 gem "sidekiq"
-gem "sidekiq-cron", "~> 1.0"
+gem "sidekiq-cron", "~> 2.3"
 
 gem "jwt"
 gem "bcrypt", "~> 3.1.7"
